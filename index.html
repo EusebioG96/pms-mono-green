@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palhares Mulligan System · Mono-Green Landfall</title>
+<meta name="description" content="Score an opening hand of Mono-Green Landfall with the Palhares Mulligan System: drop a screenshot and see the points and the reasons.">
+<link rel="icon" href="assets/manalab-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <a class="ml" href="https://manalab.es" target="_blank" rel="noopener"><img src="assets/manalab-logo.png" alt="" width="40" height="40"><span>ManaLab</span></a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="https://metafy.gg/@pcpalhares" target="_blank" rel="noopener"><img class="pa" src="assets/palhares-academy-logo.png" alt="Palhares Academy" width="145" height="56"></a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="es">ES</button>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="eyebrow" data-i18n="eyebrow"></p>
+    <h1>Palhares Mulligan System</h1>
+    <p class="lead" data-i18n="lead"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-shot">
+    <h2 id="h-shot"><span class="n">1</span><span data-i18n="shotTitle"></span></h2>
+    <label id="drop" class="drop" for="file">
+      <input id="file" type="file" accept="image/*">
+      <span class="drop-main" data-i18n="dropMain"></span>
+      <span class="drop-sub" data-i18n="dropSub"></span>
+      <img id="preview" alt="" hidden>
+    </label>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p class="row">
+      <button type="button" id="example" class="ghost" data-i18n="example"></button>
+      <button type="button" id="clear" class="ghost" data-i18n="clear"></button>
+    </p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-hand">
+    <h2 id="h-hand"><span class="n">2</span><span data-i18n="handTitle"></span> <span id="count" class="count"></span></h2>
+    <p class="hint" data-i18n="handHint"></p>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section class="panel result" aria-labelledby="h-res" aria-live="polite">
+    <h2 id="h-res"><span class="n">3</span><span data-i18n="resTitle"></span></h2>
+    <div id="result"></div>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="credit"></p>
+  <p data-i18n="privacy"></p>
+</footer>
+
+<script src="pms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
