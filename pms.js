@@ -233,7 +233,27 @@
     return out;
   }
 
-  var api = { CARDS: CARDS, BY_ID: BY_ID, LAND_SCORE: LAND_SCORE, score: score, norm: norm, matchWords: matchWords, dedupe: dedupe, rows: rows, rank: function (r) { return r.filter(function (m) { return m.id !== 'forest'; }).length * 100 + r.length; }, rescueLands: rescueLands };
+  /* Franja de los títulos: de la lectura más alta a la más baja de los nombres que no son
+     tierras básicas (un «Forest» suelto puede salir de una línea de tipo), con margen. */
+  function titleZone(matches) {
+    var ts = matches.filter(function (m) { return m.id !== 'forest' && m.sim >= 0.85; });
+    if (!ts.length) return null;
+    var ys = ts.map(function (m) { return (m.y0 + m.y1) / 2; }).sort(function (p, q) { return p - q; });
+    // Sin valores sueltos: se descarta un nombre a más de 0,25 de la mediana.
+    var med = ys[Math.floor(ys.length / 2)];
+    ys = ys.filter(function (y) { return Math.abs(y - med) <= 0.25; });
+    return { y0: Math.max(0, ys[0] - 0.08), y1: Math.min(1, ys[ys.length - 1] + 0.08) };
+  }
+  function inZone(matches, zone) {
+    return matches.filter(function (m) { var y = (m.y0 + m.y1) / 2; return y >= zone.y0 && y <= zone.y1; });
+  }
+  // Una mano inicial tiene 7 cartas como mucho: si sale alguna más, sobran las lecturas más dudosas.
+  function capHand(matches, n) {
+    if (matches.length <= n) return matches;
+    return matches.slice().sort(function (p, q) { return q.sim - p.sim; }).slice(0, n);
+  }
+
+  var api = { CARDS: CARDS, BY_ID: BY_ID, LAND_SCORE: LAND_SCORE, score: score, norm: norm, matchWords: matchWords, dedupe: dedupe, rows: rows, rank: function (r) { return r.filter(function (m) { return m.id !== 'forest'; }).length * 100 + r.length; }, rescueLands: rescueLands, titleZone: titleZone, inZone: inZone, capHand: capHand };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.PMS = api;
 })(typeof window !== 'undefined' ? window : globalThis);

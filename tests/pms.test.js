@@ -93,4 +93,16 @@ t('OCR: rescata un Forest por su línea de tipo, pero no un nombre citado en otr
   const r = PMS.rescueLands(hand, others).map((o) => o.id).sort();
   assert.deepStrictEqual(r, ['escape-tunnel', 'forest', 'llanowar-elves', 'surrak-elusive-hunter']);
 });
+t('abanico: la franja de títulos ignora un Forest suelto lejos de los títulos', () => {
+  const m = (id, y, sim) => ({ id, sim: sim || 1, x0: 0.1, x1: 0.2, y0: y - 0.01, y1: y + 0.01 });
+  const all = [m('escape-tunnel', 0.24), m('llanowar-elves', 0.10), m('icetill-explorer', 0.19), m('forest', 0.75, 0.8)];
+  const z = PMS.titleZone(all);
+  assert.ok(z.y0 <= 0.10 && z.y1 >= 0.24 && z.y1 < 0.75);
+  assert.deepStrictEqual(PMS.inZone(all, z).map((o) => o.id), ['escape-tunnel', 'llanowar-elves', 'icetill-explorer']);
+});
+t('abanico: como mucho 7 cartas, se quitan las lecturas más dudosas', () => {
+  const xs = [0.05, 0.18, 0.31, 0.44, 0.57, 0.7, 0.83, 0.96].map((x, i) => ({ id: 'forest', sim: i === 3 ? 0.8 : 1, x0: x, x1: x + 0.02, y0: 0.1, y1: 0.12 }));
+  const c = PMS.capHand(xs, 7);
+  assert.strictEqual(c.length, 7); assert.ok(c.every((o) => o.sim === 1));
+});
 console.log('todo bien');

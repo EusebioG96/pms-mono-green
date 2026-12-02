@@ -201,17 +201,24 @@
     }
     return workerP;
   }
-  // Recorta una zona de la captura (en fracciones 0..1), la amplía k veces y la pasa a grises.
-  function prepare(img, box, k, mode) {
+  // Recorta una zona de la captura (en fracciones 0..1), la amplía k veces, la gira `deg`
+  // grados y la pasa a grises. Devuelve el lienzo y cómo volver al marco de la captura.
+  function prepare(img, box, k, mode, deg) {
     var W = img.naturalWidth, H = img.naturalHeight;
     var sx = Math.round(box.x0 * W), sy = Math.round(box.y0 * H);
     var sw = Math.max(1, Math.round((box.x1 - box.x0) * W)), sh = Math.max(1, Math.round((box.y1 - box.y0) * H));
+    var w = Math.round(sw * k), h = Math.round(sh * k), r = (deg || 0) * Math.PI / 180;
+    var cw = Math.ceil(Math.abs(w * Math.cos(r)) + Math.abs(h * Math.sin(r)));
+    var ch = Math.ceil(Math.abs(w * Math.sin(r)) + Math.abs(h * Math.cos(r)));
     var cv = document.createElement('canvas');
-    cv.width = Math.round(sw * k); cv.height = Math.round(sh * k);
+    cv.width = cw; cv.height = ch;
     var cx = cv.getContext('2d', { willReadFrequently: true });
+    cx.fillStyle = '#000'; cx.fillRect(0, 0, cw, ch);
     cx.imageSmoothingQuality = 'high';
-    cx.drawImage(img, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
-    var d = cx.getImageData(0, 0, cv.width, cv.height), p = d.data;
+    cx.translate(cw / 2, ch / 2); cx.rotate(r);
+    cx.drawImage(img, sx, sy, sw, sh, -w / 2, -h / 2, w, h);
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    var d = cx.getImageData(0, 0, cw, ch), p = d.data;
     for (var i = 0; i < p.length; i += 4) {
       var g = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
       if (mode === 'binary') g = g > 120 ? 255 : 0;
@@ -219,22 +226,27 @@
       p[i] = p[i + 1] = p[i + 2] = g;
     }
     cx.putImageData(d, 0, 0);
-    return cv;
+    // Punto del lienzo girado -> fracción de la captura entera.
+    function back(px, py) {
+      var dx = px - cw / 2, dy = py - ch / 2;
+      var x = dx * Math.cos(r) + dy * Math.sin(r) + w / 2, y = -dx * Math.sin(r) + dy * Math.cos(r) + h / 2;
+      return { x: box.x0 + x / w * (box.x1 - box.x0), y: box.y0 + y / h * (box.y1 - box.y0) };
+    }
+    return { canvas: cv, back: back };
   }
   // Lee una zona y devuelve las cartas halladas, con coordenadas referidas a la captura entera.
-  function readBox(worker, img, box, k, psm, mode) {
-    var cv = prepare(img, box, k, mode);
+  function readBox(worker, img, box, k, psm, mode, deg) {
+    var pr = prepare(img, box, k, mode, deg);
     return worker.setParameters({ tessedit_pageseg_mode: String(psm) }).then(function () {
-      return worker.recognize(cv);
+      return worker.recognize(pr.canvas);
     }).then(function (res) {
       var out = [];
       (res.data.lines || []).forEach(function (line) {
-        var words = (line.words || []).map(function (w) {
-          return {
-            text: w.text,
-            x0: box.x0 + w.bbox.x0 / cv.width * (box.x1 - box.x0), x1: box.x0 + w.bbox.x1 / cv.width * (box.x1 - box.x0),
-            y0: box.y0 + w.bbox.y0 / cv.height * (box.y1 - box.y0), y1: box.y0 + w.bbox.y1 / cv.height * (box.y1 - box.y0)
-          };
+        var words = (line.words || []).map(function (wd) {
+          var a = pr.back(wd.bbox.x0, (wd.bbox.y0 + wd.bbox.y1) / 2), b = pr.back(wd.bbox.x1, (wd.bbox.y0 + wd.bbox.y1) / 2);
+          var hh = (wd.bbox.y1 - wd.bbox.y0) / pr.canvas.height * (box.y1 - box.y0) / 2;
+          var ym = (a.y + b.y) / 2;
+          return { text: wd.text, x0: Math.min(a.x, b.x), x1: Math.max(a.x, b.x), y0: ym - hh, y1: ym + hh };
         });
         out = out.concat(PMS.matchWords(words));
       });
@@ -266,14 +278,45 @@
             if (PMS.rank(hand) > PMS.rank(best)) best = hand;
           });
         }, Promise.resolve()).then(function () {
-          if (best.length >= 6) return best;
-          // Pocas cartas: se barre la captura por franjas para dar con la fila de títulos.
+          if (best.length >= 7) return best;
+          // Faltan cartas: puede ser una mano en abanico (Arena), con las cartas giradas.
+          return readFan(worker, img, seen, function (v) { total += 1; return step(v); }).then(function (fan) {
+            var merged = PMS.capHand(PMS.dedupe(best.concat(fan.hand)), 7);
+            seen = seen.concat(fan.seen);
+            if (merged.length >= 6) return merged;
+            best = merged.length > best.length ? merged : best;
+          // Sigue sin salir: se barre la captura por franjas para dar con la fila de títulos.
           return sweep(worker, img, function (v) { total += 1; return step(v); }).then(function (res) {
             seen = seen.concat(res.seen);
             if (!res.row.length) return best;
             return readRow(worker, img, res.row, step).then(function (hand) { return PMS.rank(hand) > PMS.rank(best) ? hand : best; });
           });
-        }).then(function (hand) { return PMS.rescueLands(hand, seen); });
+          });
+        }).then(function (hand) { return PMS.capHand(PMS.rescueLands(hand, seen), 7); });
+      });
+    });
+  }
+  /* Mano en abanico: cada carta va girada unos grados y los títulos no están a la misma altura.
+     1) La captura entera, girada a varios ángulos, para saber a qué altura caen los títulos.
+     2) Solo esa franja, más ampliada, girada de 2 en 2 grados. Se suma lo que sale en cada giro. */
+  function readFan(worker, img, seen, step) {
+    var kFull = Math.min(3, Math.max(1, 2600 / img.naturalWidth));
+    var coarse = [-15, -10, -5, 5, 10, 15], fine = [];
+    for (var a = -16; a <= 16; a += 2) fine.push(a);
+    var all = [];
+    return coarse.reduce(function (p, deg) {
+      return p.then(function () { return readBox(worker, img, { x0: 0, x1: 1, y0: 0, y1: 1 }, kFull, 11, 'gray', deg); })
+        .then(step).then(function (m) { all = all.concat(m); });
+    }, Promise.resolve()).then(function () {
+      var zone = PMS.titleZone(seen.concat(all));
+      if (!zone) return { hand: PMS.dedupe(all), seen: all };
+      var box = { x0: 0, x1: 1, y0: zone.y0, y1: zone.y1 };
+      var k = Math.min(4, Math.max(1, 4000 / img.naturalWidth));
+      return fine.reduce(function (p, deg) {
+        return p.then(function () { return readBox(worker, img, box, k, 11, 'gray', deg); })
+          .then(step).then(function (m) { all = all.concat(m); });
+      }, Promise.resolve()).then(function () {
+        return { hand: PMS.dedupe(PMS.inZone(all, zone)), seen: all };
       });
     });
   }
