@@ -8,7 +8,7 @@ Sin servidor y sin paso de compilación. La captura no sale del navegador.
 
 | Archivo | Qué es |
 | --- | --- |
-| `index.html`, `style.css` | La página (inglés y español) |
+| `index.html`, `style.css` | La página (inglés, portugués de Brasil y español) |
 | `pms.js` | El sistema: valores de las cartas, reglas, puntuación y reconocimiento de nombres |
 | `app.js` | La interfaz y la lectura de la captura (Tesseract.js, cargado desde jsDelivr) |
 | `assets/` | Logotipos de ManaLab y Palhares Academy |

@@ -35,6 +35,37 @@
       roles: { 'llanowar-elves': 'Primary acceleration', 'sazhs-chocobo': 'Early Landfall threat', 'icetill-explorer': 'Landfall threat', 'mightform-harmonizer': 'Major payoff', 'earthbender-ascension': 'Central engine', 'keen-eyed-curator': 'Board development', 'surrak-elusive-hunter': 'Top-end threat', 'lumbering-worldwagon': 'High-impact threat', 'esper-origins': 'Selection', 'shared-roots': 'Utility', 'meltstriders-resolve': 'Interaction and protection', 'sapling-nursery': 'Development', 'forest': 'Basic land', 'fabled-passage': 'Extra Landfall trigger', 'escape-tunnel': 'Extra Landfall trigger', 'ba-sing-se': 'Utility land', 'other-land': 'Any land not listed', 'other-card': 'Any other non-land card' },
       names: { 'other-land': 'Other land', 'other-card': 'Other card' }
     },
+    pt: {
+      eyebrow: 'Mono-Green Landfall · mãos iniciais',
+      lead: 'Solte um print da sua mão inicial. A página lê os nomes das cartas, pontua a mão com o Palhares Mulligan System e mostra de onde vem cada ponto.',
+      shotTitle: 'Seu print', dropMain: 'Solte um print aqui, cole (Ctrl+V) ou clique para escolher um arquivo',
+      dropSub: 'Funciona melhor com as sete cartas lado a lado e os nomes legíveis.',
+      example: 'Testar a mão de exemplo', clear: 'Limpar a mão',
+      handTitle: 'A mão', handHint: 'Confira o que foi lido e corrija com + e −. As cartas que o sistema não pontua vão em «Outra carta»; os terrenos que não estão na lista, em «Outro terreno».',
+      resTitle: 'Pontuação e por quê', credit: 'Sistema de mulligan do Professor P. C. Palhares (Palhares Academy). Feito pelo ManaLab.',
+      privacy: 'O print é lido no seu navegador e não é enviado para lugar nenhum. O leitor de texto (Tesseract.js) é baixado do jsDelivr na primeira vez.',
+      gValue1: 'Valem 1 ponto', gValue05: 'Valem 0,5 ponto', gLands: 'Terrenos', gOther: 'Não pontuam',
+      cards: '{n} de 7 cartas', empty: 'Adicione um print ou monte a mão manualmente para ver a pontuação.',
+      keep: 'KEEP', contextual: 'MÃO CONTEXTUAL', mulligan: 'MULLIGAN', points: 'pontos',
+      thStep: 'Etapa', thPts: 'Pontos', total: 'Pontuação final',
+      whyKeep: '<strong>6 pontos ou mais:</strong> a mão consegue executar o plano de jogo.',
+      whyContextual: '<strong>Entre 4 e 5,5 pontos:</strong> só a pontuação não decide. Avalie o contexto abaixo.',
+      whyMulligan: '<strong>3,5 pontos ou menos:</strong> a mão não converte bem seus recursos em pressão.',
+      whyOneLand: '<strong>Regra fixa: 1 terreno = mulligan automático,</strong> não importa a pontuação (aqui, {pts} pontos). A mão depende demais de comprar um segundo terreno, e Llanowar Elves não anula a regra.',
+      whyNoLands: '<strong>Sem terrenos: mulligan.</strong> O texto do sistema só cita a regra de um terreno; esta página trata zero terrenos da mesma forma.',
+      sLands: 'Terrenos: {n}', sLandsNote3: 'Três terrenos é o valor máximo.', sLandsNoteMore: 'A partir do quarto, cada terreno a mais tira 0,5.', sLandsNoteFew: 'Menos de três terrenos vale menos.',
+      sCard: '{card}', sCardNote: 'Primeira cópia', sUnscored: '{card} ×{n}', sUnscoredNote: 'O sistema não pontua esta carta',
+      sRed: '{card} ×{n}: redundância', sRedNote2: 'A segunda cópia não soma.', sRedNote3: 'Segunda cópia, 0; terceira e quarta, −0,5 cada.',
+      sMana: '{card} ×{n}: cópias extras', sManaNote: 'Exceção das criaturas de mana: valem 0 e não penalizam.',
+      sCurve: 'Bônus de curva', sCurveYes: 'Llanowar Elves + {card} (custo 3 ou 4). Aplicado uma única vez.', sCurveNoElves: 'Precisa de Llanowar Elves e de uma carta de custo 3 ou 4.', sCurveNoDrop: 'Tem Llanowar Elves, mas nenhuma carta de custo 3 ou 4.',
+      ctxTitle: 'Contexto a avaliar', ctx: ['Se você joga primeiro ou segundo', 'O matchup', 'A curva', 'Os gatilhos de Landfall disponíveis', 'A qualidade das ameaças', 'A interação', 'Quanto você depende das próximas compras'],
+      ctxLand: 'Há {card} na mão: o valor extra dele não está na pontuação, então considere aqui.',
+      warnCount: 'O sistema foi escrito para sete cartas; esta mão tem {n}.',
+      stLoading: 'Carregando o leitor de texto…', stReading: 'Lendo as cartas… {p}%', stFound: '{n} de 7 cartas lidas. Confira a mão abaixo e adicione o que faltar.', stAll: '7 cartas lidas. Confira abaixo.',
+      stNone: 'Não foi possível ler nenhum nome de carta. Monte a mão manualmente abaixo ou tente um print maior.', stError: 'Não foi possível carregar o leitor de texto. Monte a mão manualmente abaixo.',
+      roles: { 'llanowar-elves': 'Aceleração principal', 'sazhs-chocobo': 'Ameaça inicial de Landfall', 'icetill-explorer': 'Ameaça de Landfall', 'mightform-harmonizer': 'Grande payoff', 'earthbender-ascension': 'Motor central', 'keen-eyed-curator': 'Desenvolvimento de mesa', 'surrak-elusive-hunter': 'Ameaça do topo da curva', 'lumbering-worldwagon': 'Ameaça de alto impacto', 'esper-origins': 'Seleção', 'shared-roots': 'Utilidade', 'meltstriders-resolve': 'Interação e proteção', 'sapling-nursery': 'Desenvolvimento', 'forest': 'Terreno básico', 'fabled-passage': 'Gatilho extra de Landfall', 'escape-tunnel': 'Gatilho extra de Landfall', 'ba-sing-se': 'Terreno utilitário', 'other-land': 'Qualquer terreno que não esteja na lista', 'other-card': 'Qualquer outra carta que não seja terreno' },
+      names: { 'other-land': 'Outro terreno', 'other-card': 'Outra carta' }
+    },
     es: {
       eyebrow: 'Mono-Green Landfall · manos iniciales',
       lead: 'Suelta una captura de tu mano inicial. La página lee los nombres de las cartas, puntúa la mano con el Palhares Mulligan System y enseña de dónde sale cada punto.',
@@ -70,7 +101,8 @@
 
   var lang = (function () {
     try { var s = localStorage.getItem('pms-lang'); if (s && T[s]) return s; } catch (e) {}
-    return (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+    var nav = (navigator.language || 'en').toLowerCase();
+    return nav.indexOf('pt') === 0 ? 'pt' : nav.indexOf('es') === 0 ? 'es' : 'en';
   })();
   var hand = {};
   var statusMsg = null;
@@ -82,12 +114,12 @@
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function cardName(id) { return T[lang].names[id] || PMS.BY_ID[id].name; }
-  function num(n) { var s = (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n); return lang === 'es' ? s.replace('.', ',') : s; }
-  function plain(n) { var s = String(n); return lang === 'es' ? s.replace('.', ',') : s; }
+  function num(n) { var s = (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n); return lang !== 'en' ? s.replace('.', ',') : s; }
+  function plain(n) { var s = String(n); return lang !== 'en' ? s.replace('.', ',') : s; }
 
   /* ---------- pintar ---------- */
   function renderStatic() {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
     Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     Array.prototype.forEach.call(document.querySelectorAll('.lang button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
     if (statusMsg) $('status').textContent = t(statusMsg.key, statusMsg.vars);
